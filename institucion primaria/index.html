@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Comunicación</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --p:#00c6ff;
+ --s:#0072ff;
+ --bg1:#001f3f;
+ --bg2:#000;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+ background:radial-gradient(circle at top,var(--bg1),var(--bg2));
+ color:#fff;
+ overflow-x:hidden;
+}
+
+/* NIEVE */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.snow span{
+ position:absolute;width:6px;height:6px;
+ background:#fff;border-radius:50%;
+ animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+/* CONTENEDOR */
+.container{
+ position:relative;
+ z-index:2;
+ max-width:1200px;
+ margin:auto;
+ padding:50px 20px;
+ text-align:center;
+}
+
+h1{
+ font-size:3rem;
+ text-shadow:0 0 18px var(--p);
+}
+p{
+ max-width:800px;
+ margin:15px auto 30px;
+}
+
+/* VIDEO PRINCIPAL */
+.main-video{
+ max-width:900px;
+ margin:0 auto 50px;
+ aspect-ratio:16/9;
+}
+.main-video iframe{
+ width:100%;
+ height:100%;
+ border-radius:25px;
+ box-shadow:0 0 30px rgba(0,198,255,.9);
+}
+
+/* REGALOS */
+.gifts{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:40px;
+ margin-top:40px;
+}
+
+.gift{
+ perspective:1400px;
+ height:260px;
+ cursor:pointer;
+}
+
+.box{
+ width:100%;
+ height:100%;
+ position:relative;
+ transform-style:preserve-3d;
+ transition:transform 1s;
+}
+
+.gift.open .box{
+ transform:rotateY(180deg);
+}
+
+.face{
+ position:absolute;
+ inset:0;
+ border-radius:22px;
+ backface-visibility:hidden;
+ box-shadow:0 25px 45px rgba(0,0,0,.6);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.front{
+ background:linear-gradient(135deg,#ff512f,#dd2476);
+ font-size:1.2rem;
+ font-weight:600;
+}
+.front::after{
+ content:"🎁";
+ font-size:3rem;
+ position:absolute;
+ bottom:15px;
+}
+
+.back{
+ background:linear-gradient(135deg,var(--p),var(--s));
+ transform:rotateY(180deg);
+ overflow:hidden;
+}
+
+/* Ajuste para iframe en la cara trasera */
+.back iframe{
+ width:100%;
+ height:100%;
+ border:none;
+ border-radius:18px;
+}
+
+/* BOTÓN AUDIO */
+button{
+ margin-top:45px;
+ padding:14px 38px;
+ border:none;
+ border-radius:30px;
+ background:var(--p);
+ font-weight:600;
+ cursor:pointer;
+}
+
+/* SANTA */
+.santa{
+ position:fixed;
+ bottom:15px;
+ right:15px;
+ width:90px;
+ animation:float 3s ease-in-out infinite alternate;
+ z-index:3;
+}
+@keyframes float{to{transform:translateY(-15px)}}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<!-- AUDIO ROYALTY-FREE NAVIDEÑO (de Chosic, no copyright, libre para uso comercial) -->
+<audio id="audio" loop>
+ <source src="SnapTik.Net_7071323154290969862.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>🎄 Curso de Comunicación 🎄</h1>
+<p>Desarrolla tus habilidades comunicativas mediante recursos visuales e interactivos. ¡Abre los regalos para descubrir lecciones educativas!</p>
+
+<!-- VIDEO PRINCIPAL: Introducción a la Comunicación Efectiva -->
+<div class="main-video" onclick="activarAudio()">
+ <iframe 
+  src="VID-20251214-WA0066.mp4" 
+  title="Introducción a la Comunicación Efectiva"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+ </iframe>
+</div>
+
+<!-- REGALOS CON VIDEOS EDUCATIVOS SOBRE COMUNICACIÓN -->
+<div class="gifts">
+
+<div class="gift" onclick="abrir(this)">
+ <div class="box">
+  <div class="face front">Expresión Oral</div>
+  <div class="face back">
+   <iframe src="VID-20251214-WA0065.mp4" title="La Expresión Oral" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+ </div>
+</div>
+
+<div class="gift" onclick="abrir(this)">
+ <div class="box">
+  <div class="face front">Comunicación Escrita</div>
+  <div class="face back">
+   <iframe src="VID-20251214-WA0064.mp4" title="Comunicación Escrita" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+ </div>
+</div>
+
+<div class="gift" onclick="abrir(this)">
+ <div class="box">
+  <div class="face front">Lenguaje Corporal</div>
+  <div class="face back">
+   <iframe src="VID-20251214-WA0063.mp4" title="Lenguaje Corporal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+ </div>
+</div>
+
+</div>
+
+<button onclick="activarAudio()">🎵 Activar música navideña de fondo</button>
+</div>
+
+<img src="https://i.imgur.com/4AiXzf8.png" class="santa">
+
+<script>
+// NIEVE
+for(let i=0;i<90;i++){
+ let s=document.createElement("span");
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(Math.random()*5+6)+"s";
+ document.getElementById("snow").appendChild(s);
+}
+
+// AUDIO
+function activarAudio(){
+ const audio=document.getElementById("audio");
+ if(audio.paused){
+  audio.volume=0.5;
+  audio.play();
+ }
+}
+
+// ABRIR REGALO
+function abrir(el){
+ el.classList.toggle("open");
+ activarAudio();
+}
+</script>
+
+</body>
+</html>
